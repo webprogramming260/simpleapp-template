@@ -1,0 +1,20 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // `npm run setup` pushes these settings to the hosted project. Settings not
+  // listed here are left alone.
+  "project_id": "simpleapp",
+  "auth": {
+    // From supabase/.env; scripts/setup.mjs defaults it to the dev server.
+    "site_url": "env(SITE_URL)",
+    "additional_redirect_urls": ["http://localhost:5173/", "http://localhost:4173/"],
+    "enable_signup": true,
+    "minimum_password_length": 8,
+    "email": {
+      "enabled": true,
+      // Off, because Supabase's built-in mailer is only for trying things out.
+      // People can therefore sign up with an address that isn't theirs, so
+      // don't treat an email as proof of identity. See docs/architecture.md.
+      "enable_confirmations": false
+    }
+  }
+}

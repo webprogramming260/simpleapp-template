@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* The app's look. Change these to restyle everything: use the names
+   (bg-brand, text-ink) in components, never raw colors. */
+@theme {
+  --color-page: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-line: #dde2e9;
+  --color-ink: #1b2430;
+  --color-muted: #586474;
+  --color-brand: #1f3a5f;
+  --color-brand-strong: #152a47;
+  --color-danger: #b3261e;
+  --color-danger-pale: #fbeae9;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
