@@ -6,7 +6,12 @@ You get a React app with accounts, permissions and an example entity (notes), ho
 
 ## Make an app
 
-You need [Node](https://nodejs.org) 22.12 or later, git, and a coding agent such as [Claude Code](https://claude.com/claude-code) or [Codex](https://developers.openai.com/codex).
+Before you start, you need:
+
+- [Node](https://nodejs.org) 22.12 or later, and git
+- A coding agent, such as [Claude Code](https://claude.com/claude-code) or [Codex](https://developers.openai.com/codex)
+- A [GitHub](https://github.com) account, which stores your code and hosts your app
+- A free [Supabase](https://supabase.com/dashboard) account, which hosts your database and sign-in. Create only the account for now. You'll create a project in it when your first slice is ready (step 7)
 
 1. On GitHub, choose **Use this template > Create a new repository**, and clone it.
 2. Install and check that everything works:
@@ -42,14 +47,22 @@ You need [Node](https://nodejs.org) 22.12 or later, git, and a coding agent such
 
    The other skills work the same way: `/name` in Claude Code, `$name` in Codex. Plain language works too ("help me write the spec for a shared RSS feed reader"), but naming the skill makes sure the agent uses it.
 
-6. Approve the spec, then run `build-app`. Approve its plan, and it builds the app in slices you can try. It also replaces this README with one about your app.
-7. Run `ship` to connect Supabase and GitHub Pages.
+6. Approve the spec, then run `build-app`. It proposes a plan that divides your app into **slices**. A slice is one small feature built all the way through, from the database to the page, so you can use it as soon as it's done. Approve the plan when you understand it.
+
+7. The agent builds the first slice, then helps you connect Supabase and put the app online with the `ship` skill. This is when you create a project in your Supabase account. Until then, `npm run dev` shows only "Not connected yet", which is normal. Don't deploy before this step: the template's example notes would end up in your database.
+
+8. For each remaining slice, the agent builds it, you try it, and you merge it to put it online.
+
+9. When the last slice is done, run `verify` to check the whole app against your spec.
 
 ```
- idea ─▶ spec ─▶ plan ─▶ build ─▶ checks ─▶ try it ─▶ deploy
-         you     you     agent    automatic   you       you
+                       ┌────────── for each slice ──────────┐
+ idea ─▶ spec ─▶ plan ─▶ build ─▶ checks ─▶ try it ─▶ deploy ─▶ verify
+         you     you     agent    automatic   you       you      agent
        approve  approve                                merge
 ```
+
+Along the way, the agent replaces this README with one about your app, so keep the template's page open if you want these steps.
 
 You are the engineer: you decide what it does and who may do what, and you should be able to explain how it works. [docs/architecture.md](docs/architecture.md) is the place to start.
 

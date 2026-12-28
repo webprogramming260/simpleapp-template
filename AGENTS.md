@@ -4,7 +4,7 @@ This repository was made from simpleapp-template: a small web app with no server
 
 ## How work happens
 
-`specs/app.md` says what the app is. If it doesn't exist, start with the `write-spec` skill. Work goes spec → plan → **the person approves** → build → checks → **the person tries it** → ship.
+`specs/app.md` says what the app is. If it doesn't exist, start with the `write-spec` skill. Work goes spec → plan → **the person approves** → then, for each slice: build → checks → **the person tries it** → ship. A slice is one small feature, built from database to page. The first slice goes online before the second is started.
 
 | Skill (`.claude/skills/<name>/SKILL.md`) | Use it to |
 | --- | --- |
