@@ -6,7 +6,7 @@ You get a React app with accounts, permissions and an example entity (notes), ho
 
 ## Make an app
 
-You need [Node](https://nodejs.org) 22.12 or later, git, and a coding agent such as [Claude Code](https://claude.com/claude-code).
+You need [Node](https://nodejs.org) 22.12 or later, git, and a coding agent such as [Claude Code](https://claude.com/claude-code) or [Codex](https://developers.openai.com/codex).
 
 1. On GitHub, choose **Use this template > Create a new repository**, and clone it.
 2. Install and check that everything works:
@@ -17,12 +17,22 @@ You need [Node](https://nodejs.org) 22.12 or later, git, and a coding agent such
    npm run check
    ```
 
-3. Start your agent in the folder and tell it your idea:
+3. The template comes ready for Claude Code. **If you use Codex**, move the skills to where it looks for them, and commit the change:
+
+   ```sh
+   npm run agent -- codex
+   git add -A
+   git commit -m "Use Codex"
+   ```
+
+   `npm run agent -- claude` switches back. It works the same on Windows, Mac and Linux.
+
+4. Start your agent in the folder and tell it your idea:
 
    > I want to build a shared RSS feed reader for my study group. Help me write the spec.
 
-4. Approve the spec, then the plan. The agent builds the app in slices you can try.
-5. Say "ship it" to connect Supabase and GitHub Pages.
+5. Approve the spec, then the plan. The agent builds the app in slices you can try.
+6. Say "ship it" to connect Supabase and GitHub Pages.
 
 ```
  idea ─▶ spec ─▶ plan ─▶ build ─▶ checks ─▶ try it ─▶ deploy
@@ -57,6 +67,7 @@ They use a fake Supabase, so try the live site too.
 | `npm test`                         | Only the unit and database tests                                                  |
 | `npm run setup -- <project-ref>`   | Connects a Supabase project and updates it. Run it again after adding a migration |
 | `npm run admin -- you@example.com` | Makes someone an admin                                                            |
+| `npm run agent -- codex`           | Moves the skills to where Codex looks. `claude` moves them back                   |
 | `npm run icons`                    | Makes the app icons from `public/logo.svg`                                        |
 
 ## What's inside
@@ -64,7 +75,7 @@ They use a fake Supabase, so try the live site too.
 | Path                           | What it is                                                 |
 | ------------------------------ | ---------------------------------------------------------- |
 | `specs/`                       | What to build: the template, an example, and your `app.md` |
-| `AGENTS.md`, `.claude/skills/` | How the agent works                                        |
+| `AGENTS.md`, `.claude/skills/` | How the agent works. With Codex: `.agents/skills/`         |
 | `src/`, `supabase/`            | The app: pages and queries, tables and policies            |
 | `tests/`, `.github/workflows/` | The checks and the deployment                              |
 | `docs/factory-notes.md`        | What got in the way, for improving this template           |
