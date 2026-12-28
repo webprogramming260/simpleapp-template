@@ -27,12 +27,17 @@ You need [Node](https://nodejs.org) 22.12 or later, git, and a coding agent such
 
    `npm run agent -- claude` switches back. It works the same on Windows, Mac and Linux.
 
-4. Start your agent in the folder and tell it your idea:
+4. Start your agent in the folder and run the `write-spec` skill with your idea. It interviews you and writes `specs/app.md`.
 
-   > I want to build a shared RSS feed reader for my study group. Help me write the spec.
+   | Agent       | Type                                                      |
+   | ----------- | --------------------------------------------------------- |
+   | Claude Code | `/write-spec A shared RSS feed reader for my study group` |
+   | Codex       | `$write-spec A shared RSS feed reader for my study group` |
 
-5. Approve the spec, then the plan. The agent builds the app in slices you can try.
-6. Say "ship it" to connect Supabase and GitHub Pages.
+   The other skills work the same way: `/name` in Claude Code, `$name` in Codex. Plain language works too ("help me write the spec for a shared RSS feed reader"), but naming the skill makes sure the agent uses it.
+
+5. Approve the spec, then run `build-app`. Approve its plan, and it builds the app in slices you can try.
+6. Run `ship` to connect Supabase and GitHub Pages.
 
 ```
  idea ─▶ spec ─▶ plan ─▶ build ─▶ checks ─▶ try it ─▶ deploy
@@ -42,7 +47,7 @@ You need [Node](https://nodejs.org) 22.12 or later, git, and a coding agent such
 
 You are the engineer: you decide what it does and who may do what, and you should be able to explain how it works. [docs/architecture.md](docs/architecture.md) is the place to start.
 
-To see the whole process with a ready-made spec, copy `specs/examples/shared-feed-reader.md` to `specs/app.md` and say "build the app from the spec".
+To see the whole process with a ready-made spec, copy `specs/examples/shared-feed-reader.md` to `specs/app.md`, read it, and run `build-app`. Tell the agent that you approve the spec.
 
 ## What the checks catch
 
