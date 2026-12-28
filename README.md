@@ -27,7 +27,13 @@ You need [Node](https://nodejs.org) 22.12 or later, git, and a coding agent such
 
    `npm run agent -- claude` switches back. It works the same on Windows, Mac and Linux.
 
-4. Start your agent in the folder and run the `write-spec` skill with your idea. It interviews you and writes `specs/app.md`.
+4. Start your agent in the folder and verify that everything has loaded correctly with the prompt:
+
+   > Tell me how you are configured
+
+   This should report that it has read the AGENTS.md and loaded the skills represented by this template (e.g. write-spec, build-app, ...).
+
+5. Run the `write-spec` skill with your idea. It interviews you and writes `specs/app.md`.
 
    | Agent       | Type                                                      |
    | ----------- | --------------------------------------------------------- |
@@ -36,8 +42,8 @@ You need [Node](https://nodejs.org) 22.12 or later, git, and a coding agent such
 
    The other skills work the same way: `/name` in Claude Code, `$name` in Codex. Plain language works too ("help me write the spec for a shared RSS feed reader"), but naming the skill makes sure the agent uses it.
 
-5. Approve the spec, then run `build-app`. Approve its plan, and it builds the app in slices you can try.
-6. Run `ship` to connect Supabase and GitHub Pages.
+6. Approve the spec, then run `build-app`. Approve its plan, and it builds the app in slices you can try. It also replaces this README with one about your app.
+7. Run `ship` to connect Supabase and GitHub Pages.
 
 ```
  idea ─▶ spec ─▶ plan ─▶ build ─▶ checks ─▶ try it ─▶ deploy
@@ -83,4 +89,3 @@ They use a fake Supabase, so try the live site too.
 | `AGENTS.md`, `.claude/skills/` | How the agent works. With Codex: `.agents/skills/`         |
 | `src/`, `supabase/`            | The app: pages and queries, tables and policies            |
 | `tests/`, `.github/workflows/` | The checks and the deployment                              |
-| `docs/factory-notes.md`        | What got in the way, for improving this template           |

@@ -13,7 +13,7 @@ These steps change hosted services. Say what each one does, and get the person's
 2. **Try it.** Run `npm run dev` and create an account in the app. The person's own account becomes admin with `npm run admin -- their@email`.
 3. **GitHub Pages.** In the repository: Settings > Pages > Source: **GitHub Actions**. Then Settings > Secrets and variables > Actions > **Variables**: add the two values that setup printed. Pages on a private repository needs a paid or education plan.
 4. **Protect main.** Settings > Rules: require a pull request, and the `Lint, tests and build` and `Browser tests` checks.
-5. **Deploy.** Merge to `main`. When the Deploy workflow is done, copy the site's address into `supabase/.env` as `SITE_URL` (see `supabase/.env.example`) and run `npm run setup` again.
+5. **Deploy.** Merge to `main`. When the Deploy workflow is done, copy the site's address into `supabase/.env` as `SITE_URL` (see `supabase/.env.example`) and run `npm run setup` again. Add it to `README.md` as the live site.
 
 ## Every time
 

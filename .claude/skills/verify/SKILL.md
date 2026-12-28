@@ -15,6 +15,7 @@ description: Prove that the app meets its spec - run every check, match acceptan
    - What happens with an empty list, a very long title, a double click, and no connection?
    - Is there code nothing uses, or an entry added to an allowlist without a reason?
 5. Look at it. Run `npm run dev` and open each page, at phone and desktop width, signed out and signed in. Use the keyboard. If you have no browser tool, take Playwright screenshots and look at those.
-6. Report: the criteria table, what you fixed, and what is not verified. Never report a check you didn't run.
+6. Check that `README.md` and `docs/architecture.md` describe this app as it is now, with nothing left over from the template or the notes example.
+7. Report: the criteria table, what you fixed, and what is not verified. Never report a check you didn't run.
 
 Then ask the person to try it, and give them two or three questions they should be able to answer about how it works, such as "what stops Ben from deleting Ana's note?"

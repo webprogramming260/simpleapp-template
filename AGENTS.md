@@ -48,7 +48,3 @@ Two-space indent, no semicolons, single quotes. PascalCase components, camelCase
 - `npm run dev`: the app at http://localhost:5173
 - `npm run check`: lint, unit and database tests, build, browser tests. Run it before saying something works.
 - `npm test`: unit and database tests only (seconds). One file: `npx vitest run tests/db/notes.test.js`
-
-## Improving the factory
-
-When a skill was unclear, a check missed a bug, or the person had to correct you, add a line to `docs/factory-notes.md`: what happened, and which skill or check should change. The template's owner uses it to improve the template.
